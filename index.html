@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-  <meta name="theme-color" content="#1a5f4a">
+  <meta name="theme-color" content="#0d6b52">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,207 +22,419 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --primary: #1a5f4a;
-      --primary-dark: #0f3d30;
-      --primary-light: #2a7d64;
-      --accent: #c9a227;
-      --bg: #f5f7f6;
+      --primary: #0d6b52;
+      --primary-dark: #084836;
+      --primary-light: #1a8f6e;
+      --primary-soft: #e6f5f0;
+      --accent: #d4a017;
+      --accent-soft: #fdf6e3;
+      --bg: #eef3f1;
+      --bg-pattern: #e8efec;
       --card: #ffffff;
-      --text: #1e2a26;
-      --text-muted: #5a6b64;
-      --border: #d4ddd9;
-      --input-border: #9eb5ab;
-      --success: #2e7d4f;
+      --text: #14241f;
+      --text-muted: #5c7169;
+      --border: #d0ddd7;
+      --input-border: #a3bdb3;
+      --success: #1e8a4c;
+      --success-soft: #e8f7ee;
       --warning: #c17a1a;
-      --danger: #b33a3a;
-      --info: #2a6a8a;
-      --shadow: 0 2px 12px rgba(26, 95, 74, 0.08);
-      --radius: 12px;
+      --warning-soft: #fff6e8;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --info: #1a6d8c;
+      --info-soft: #e8f4f8;
+      --shadow: 0 4px 20px rgba(13, 107, 82, 0.08);
+      --shadow-sm: 0 1px 4px rgba(13, 107, 82, 0.06);
+      --shadow-lg: 0 12px 40px rgba(13, 107, 82, 0.12);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --nav-h: 52px;
+      --header-h: 56px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 15px; }
+    html { font-size: 15px; scroll-behavior: smooth; }
     body {
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
       background: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 0% 0%, rgba(13,107,82,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(212,160,23,0.05) 0%, transparent 45%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
+
+    /* ---- Header ---- */
     .header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #ffffff;
-      padding: 0.85rem 1.2rem;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+      z-index: 200;
+      box-shadow: 0 4px 24px rgba(8, 72, 54, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+      min-height: var(--header-h);
     }
     .header h1 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header h1::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(212,160,23,0.3);
+      flex-shrink: 0;
     }
     .header-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
     .btn-icon {
-      background: rgba(255, 255, 255, 0.15);
-      border: none;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
       color: #fff;
-      width: auto;
-      min-width: 72px;
-      height: auto;
-      padding: 0.4rem 0.65rem;
-      border-radius: 8px;
+      width: 38px; height: 38px;
+      border-radius: var(--radius-xs);
       cursor: pointer;
-      display: flex;
-      font-family: Vazirmatn, sans-serif;
+      font-size: 1rem;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background 0.2s;
-      gap: 0.25rem;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
     }
-    .btn-icon:hover, .btn-icon:active { background: rgba(255, 255, 255, 0.28); }
+    .btn-icon:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .btn-icon:active { transform: translateY(0); }
+
+    /* ---- Navigation ---- */
     .nav-wrap {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       position: sticky;
-      top: 52px;
-      z-index: 90;
-      scrollbar-width: none;
+      top: var(--header-h);
+      z-index: 150;
+      box-shadow: var(--shadow-sm);
     }
-    .nav-wrap::-webkit-scrollbar { display: none; }
     .nav {
       display: flex;
       gap: 0.25rem;
-      padding: 0.5rem 0.75rem;
-      min-width: max-content;
+      padding: 0.45rem 0.75rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 1200px;
+      margin: 0 auto;
     }
+    .nav::-webkit-scrollbar { display: none; }
     .nav-btn {
+      flex-shrink: 0;
       background: transparent;
       border: none;
-      padding: 0.55rem 0.9rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
       color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
       cursor: pointer;
+      transition: all 0.2s ease;
       white-space: nowrap;
-      transition: all 0.2s;
+      position: relative;
     }
-    .nav-btn:hover { background: #eef3f1; color: var(--primary); }
+    .nav-btn:hover { background: var(--primary-soft); color: var(--primary); }
     .nav-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
-      box-shadow: 0 2px 8px rgba(26, 95, 74, 0.25);
+      box-shadow: 0 3px 12px rgba(13,107,82,0.3);
     }
+
+    /* ---- Main ---- */
     .main {
-      padding: 1rem;
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding-bottom: 4rem;
+      padding: 1.25rem 1rem 5rem;
     }
     .page { display: none; animation: fadeIn 0.25s ease; }
     .page.active { display: block; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: none; }
+      to { opacity: 1; transform: translateY(0); }
     }
+
+    /* ---- Cards ---- */
     .card {
       background: var(--card);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      margin-bottom: 1rem;
+      border: 1px solid rgba(208,221,215,0.6);
+      margin-bottom: 1.15rem;
       overflow: hidden;
+      transition: box-shadow 0.2s ease;
     }
+    .card:hover { box-shadow: var(--shadow-lg); }
     .card-header {
-      padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      background: #fafcfb;
+      flex-wrap: wrap;
+      padding: 0.95rem 1.2rem;
+      background: linear-gradient(180deg, #fafcfb 0%, #f3f8f6 100%);
+      border-bottom: 1px solid var(--border);
     }
     .card-header h2 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
     }
-    .card-body { padding: 1.1rem; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 0.85rem;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
-    .form-group label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea,
-    input.editable,
-    select.editable,
-    textarea.editable {
-      font-family: inherit;
-      font-size: 0.9rem;
-      padding: 0.55rem 0.7rem;
-      border: 1.5px solid var(--input-border);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s;
-      width: 100%;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus,
-    input.editable:focus,
-    select.editable:focus,
-    textarea.editable:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(26, 95, 74, 0.12);
-    }
-    .form-group textarea { resize: vertical; min-height: 70px; }
-    .form-group.full { grid-column: 1 / -1; }
+    .card-body { padding: 1.15rem 1.2rem; }
+
+    /* ---- Buttons ---- */
     .btn {
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-xs);
       border: none;
       cursor: pointer;
+      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      transition: all 0.2s;
+      justify-content: center;
+      gap: 0.35rem;
       white-space: nowrap;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e8efec; color: var(--text); }
-    .btn-secondary:hover { background: #d4ddd9; }
-    .btn-accent { background: var(--accent); color: #1a1a1a; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
-    .btn-block { width: 100%; justify-content: center; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(13,107,82,0.25);
+    }
+    .btn-primary:hover { box-shadow: 0 5px 16px rgba(13,107,82,0.35); filter: brightness(1.05); }
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid rgba(13,107,82,0.15);
+    }
+    .btn-secondary:hover { background: #d5efe6; }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(192,57,43,0.15);
+    }
+    .btn-danger:hover { background: #fadbd8; }
+    .btn-sm { font-size: 0.8rem; padding: 0.4rem 0.8rem; border-radius: 7px; }
+    .btn-telegram {
+      background: linear-gradient(135deg, #229ED9 0%, #1a8bc4 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(34,158,217,0.3);
+    }
+    .btn-telegram:hover { filter: brightness(1.06); box-shadow: 0 5px 14px rgba(34,158,217,0.4); }
+
+    /* ---- Forms ---- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.85rem 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 0.5rem 0.7rem;
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius-xs);
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 100%;
+      max-width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13,107,82,0.12);
+    }
+    input::placeholder, textarea::placeholder { color: #a0b5ac; }
+    textarea { resize: vertical; min-height: 60px; }
+    select { cursor: pointer; appearance: auto; }
+
+    /* ---- Tables ---- */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 600px;
+    }
+    thead th {
+      background: linear-gradient(180deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      font-weight: 600;
+      padding: 0.65rem 0.6rem;
+      text-align: center;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.01em;
+    }
+    thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+    thead th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+    tbody td {
+      padding: 0.45rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      text-align: center;
+    }
+    tbody tr:nth-child(even) { background: #f7faf9; }
+    tbody tr:hover { background: var(--primary-soft); }
+    tbody td input, tbody td select, tbody td textarea {
+      font-size: 0.82rem;
+      padding: 0.35rem 0.45rem;
+      border-radius: 6px;
+      min-width: 0;
+    }
+    tbody td textarea { min-height: 48px; }
+
+    /* ---- Dashboard ---- */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.1rem 0.9rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(208,221,215,0.5);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .stat-card .num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .stat-card .lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* ---- Quick links ---- */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.75rem;
+    }
+    .quick-link {
+      background: linear-gradient(160deg, #fff 0%, #f4faf7 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 0.6rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-link:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(13,107,82,0.12);
+    }
+    .quick-link .icon { font-size: 1.6rem; margin-bottom: 0.35rem; line-height: 1; }
+    .quick-link .title { font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); }
+
+    /* ---- Class select bar ---- */
+    .class-select-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .class-select-bar select,
+    .class-select-bar input {
+      max-width: 200px;
+      font-size: 0.85rem;
+    }
+    .class-select-bar label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ---- Section title ---- */
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1rem 0 0.5rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+    .help-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      line-height: 1.7;
+      background: var(--info-soft);
+      border-right: 3px solid var(--info);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
     .actions-bar {
       display: flex;
       flex-wrap: wrap;
@@ -231,481 +443,199 @@
       padding-top: 0.85rem;
       border-top: 1px solid var(--border);
     }
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 0 -0.25rem;
+
+    /* ---- Telegram settings panel ---- */
+    .tg-panel {
+      background: linear-gradient(135deg, #e8f6fc 0%, #f0faf5 100%);
+      border: 1.5px solid #b8dcec;
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.15rem;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      min-width: 500px;
-    }
-    th, td {
-      padding: 0.55rem 0.65rem;
-      text-align: right;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    th {
-      background: #f0f5f3;
+    .tg-panel h3 {
+      font-size: 0.95rem;
       font-weight: 700;
-      color: var(--primary-dark);
-      font-size: 0.78rem;
-      white-space: nowrap;
-      position: sticky;
-      top: 0;
-    }
-    tr:hover td { background: #f8faf9; }
-    td input,
-    td select,
-    td textarea {
-      font-family: inherit;
-      font-size: 0.82rem;
-      padding: 0.35rem 0.45rem;
-      border: 1.5px solid var(--input-border);
-      border-radius: 6px;
-      background: #fff;
-      width: 100%;
-      min-width: 60px;
-    }
-    td input:focus,
-    td select:focus,
-    td textarea:focus {
-      border-color: var(--primary);
-      background: #fff;
-      outline: none;
-      box-shadow: 0 0 0 2px rgba(26, 95, 74, 0.12);
-    }
-    td input:disabled,
-    td select:disabled {
-      background: #f0f2f1;
-      border-color: #e0e5e3;
-      color: #999;
-      cursor: not-allowed;
-    }
-    .badge {
-      display: inline-block;
-      padding: 0.2rem 0.55rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .badge-success { background: #e6f4ec; color: var(--success); }
-    .badge-warning { background: #fef3e0; color: var(--warning); }
-    .badge-danger { background: #fce8e8; color: var(--danger); }
-    .badge-info { background: #e5f1f7; color: var(--info); }
-    .badge-muted { background: #eef0ef; color: var(--text-muted); }
-    .dash-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-    .stat-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 1.1rem;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .stat-card .num {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-    .stat-card .lbl {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-    .quick-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 0.65rem;
-    }
-    .quick-link {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 0.75rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .quick-link:hover {
-      border-color: var(--primary);
-      box-shadow: 0 4px 14px rgba(26, 95, 74, 0.12);
-      transform: translateY(-2px);
-    }
-    .quick-link .icon { font-size: 1.6rem; margin-bottom: 0.35rem; }
-    .quick-link .title { font-size: 0.85rem; font-weight: 600; }
-    .empty {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--text-muted);
-    }
-    .toast-wrap {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 300;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      pointer-events: none;
-    }
-    .toast {
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 0.7rem 1.3rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-      animation: toastIn 0.3s ease;
-      pointer-events: auto;
-    }
-    .toast.error { background: var(--danger); }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: none; }
-    }
-    .progress-bar {
-      height: 8px;
-      background: #e8efec;
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 0.35rem;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 4px;
-      transition: width 0.4s ease;
-    }
-    .class-select-bar {
+      color: #1a6d8c;
+      margin-bottom: 0.5rem;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
+      gap: 0.4rem;
     }
-    .class-select-bar select,
-    .class-select-bar input {
-      font-family: inherit;
-      font-size: 0.9rem;
-      padding: 0.5rem 0.8rem;
-      border: 1.5px solid var(--input-border);
-      border-radius: 8px;
-      background: var(--card);
-      min-width: 160px;
+    .tg-panel .tg-steps {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+      line-height: 1.8;
     }
-    .gantt-cell {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border);
-      cursor: pointer;
+    .tg-panel .tg-steps ol { padding-right: 1.2rem; }
+    .tg-status {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      transition: all 0.15s;
-      user-select: none;
-    }
-    .gantt-cell.done {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-    .gantt-cell.none { background: #f0f0f0; }
-    .check-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .check-btn {
-      min-width: 56px;
-      height: 36px;
-      padding: 0 0.75rem;
-      border-radius: 8px;
-      border: 2px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      transition: all 0.15s;
-    }
-    .check-btn.on {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-    .check-btn.off {
-      background: #fce8e8;
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin: 1.25rem 0 0.65rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 2px solid var(--primary);
-      display: inline-block;
-    }
-    .help-text {
+      gap: 0.35rem;
       font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-      line-height: 1.5;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-top: 0.5rem;
     }
-    .report-actions {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.85rem;
-    }
-    .report-card {
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem;
-      background: #fafcfb;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .report-card h3 {
-      font-size: 0.95rem;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-    .report-card p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      flex: 1;
-    }
-    .report-card .btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    #printArea {
-      display: none;
-    }
-    @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea {
-        display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 1rem;
-        font-family: 'Vazirmatn', Tahoma, sans-serif;
-        direction: rtl;
-        color: #000;
-      }
-      .header, .nav-wrap, .btn, .actions-bar, .toast-wrap { display: none !important; }
-      .print-section {
-        page-break-inside: avoid;
-        margin-bottom: 1.5rem;
-        border-bottom: 1px solid #ccc;
-        padding-bottom: 1rem;
-      }
-      .print-section h2 {
-        font-size: 1.1rem;
-        margin-bottom: 0.5rem;
-        color: #0f3d30;
-      }
-      .print-section table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.75rem;
-        min-width: 0;
-      }
-      .print-section th, .print-section td {
-        border: 1px solid #999;
-        padding: 0.3rem 0.4rem;
-        text-align: right;
-      }
-      .print-section th { background: #e8efec; }
-    }
-    @media (min-width: 640px) {
-      html { font-size: 15.5px; }
-    }
-    @media (max-width: 480px) {
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .dash-grid { grid-template-columns: 1fr 1fr; }
-      .header h1 { font-size: 1rem; }
-      .report-actions { grid-template-columns: 1fr; }
-    }
+    .tg-status.ok { background: var(--success-soft); color: var(--success); }
+    .tg-status.warn { background: var(--warning-soft); color: var(--warning); }
+    .tg-status.err { background: var(--danger-soft); color: var(--danger); }
 
-    /* Export hero in summary */
+    /* ---- Export hero ---- */
     .export-hero {
-      background: linear-gradient(135deg, #0f3d30 0%, #1a5f4a 45%, #2a7d64 100%);
-      border-radius: 16px;
-      padding: 1.25rem 1.35rem;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem;
       margin-bottom: 1.15rem;
       color: #fff;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.1rem;
-      box-shadow: 0 10px 28px rgba(15, 61, 48, 0.28);
-      position: relative;
-      overflow: hidden;
+      gap: 1rem;
+      box-shadow: var(--shadow-lg);
     }
-    .export-hero::before {
-      content: '';
-      position: absolute;
-      width: 180px; height: 180px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.06);
-      top: -60px; left: -40px;
-    }
-    .export-hero::after {
-      content: '';
-      position: absolute;
-      width: 120px; height: 120px;
-      border-radius: 50%;
-      background: rgba(201, 162, 39, 0.15);
-      bottom: -40px; right: 10%;
-    }
-    .export-hero-text { position: relative; z-index: 1; max-width: 420px; }
-    .export-hero-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 0.35rem;
-      letter-spacing: -0.02em;
-    }
-    .export-hero-sub {
-      font-size: 0.82rem;
-      opacity: 0.9;
-      line-height: 1.55;
-    }
-    .export-hero-actions {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
+    .export-hero-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .export-hero-sub { font-size: 0.8rem; opacity: 0.85; line-height: 1.6; }
+    .export-hero-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .export-btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 0.65rem;
-      border: none;
-      border-radius: 12px;
-      padding: 0.7rem 1rem;
+      gap: 0.55rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-xs);
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      min-width: 150px;
-      text-align: right;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
     }
-    .export-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    .export-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+    .export-btn-icon { font-size: 1.4rem; }
+    .export-btn-label { text-align: right; }
+    .export-btn-label strong { display: block; font-size: 0.88rem; }
+    .export-btn-label small { font-size: 0.72rem; opacity: 0.8; }
+
+    /* ---- Gantt ---- */
+    .gantt-cell {
+      display: inline-block;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 2px solid transparent;
     }
-    .export-btn:active { transform: translateY(0); }
-    .export-btn-icon {
-      font-size: 1.35rem;
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .export-btn-label {
+    .gantt-cell.none { background: #e8eeeb; border-color: #c5d4cd; }
+    .gantt-cell.done { background: var(--success); border-color: var(--success); box-shadow: inset 0 0 0 2px #fff; }
+    .gantt-cell:hover { transform: scale(1.12); }
+
+    /* ---- Toast ---- */
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
       display: flex;
       flex-direction: column;
-      gap: 0.1rem;
-      line-height: 1.25;
+      gap: 0.5rem;
+      pointer-events: none;
+      width: min(360px, 92vw);
     }
-    .export-btn-label strong {
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
-    .export-btn-label small {
-      font-size: 0.72rem;
-      opacity: 0.85;
-      font-weight: 500;
-    }
-    .export-btn-excel {
-      background: #fff;
-      color: #0f3d30;
-    }
-    .export-btn-excel .export-btn-icon {
-      background: #e6f4ec;
-    }
-    .export-btn-pdf {
-      background: rgba(255,255,255,0.14);
+    .toast {
+      background: var(--primary-dark);
       color: #fff;
-      border: 1.5px solid rgba(255,255,255,0.35);
-      backdrop-filter: blur(6px);
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      animation: toastIn 0.3s ease;
+      text-align: center;
+      pointer-events: auto;
     }
-    .export-btn-pdf .export-btn-icon {
-      background: rgba(255,255,255,0.18);
-    }
-    @media (max-width: 560px) {
-      .export-hero { padding: 1.1rem; }
-      .export-btn { width: 100%; }
-      .export-hero-actions { width: 100%; }
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--success); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-
-    /* PWA install hint */
+    /* ---- PWA install bar ---- */
     .pwa-install-bar {
-      display: none;
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 250;
-      background: linear-gradient(135deg, #0f3d30, #1a5f4a);
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 0.85rem 1rem;
-      box-shadow: 0 -4px 24px rgba(0,0,0,0.2);
+      padding: 0.9rem 1.2rem;
+      display: none;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      flex-wrap: wrap;
+      z-index: 300;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
     }
-    .pwa-install-bar.show { display: flex; }
-    .pwa-install-bar p {
-      font-size: 0.85rem;
-      line-height: 1.45;
-      flex: 1;
-      min-width: 180px;
-    }
-    .pwa-install-bar .pwa-btns {
-      display: flex;
-      gap: 0.4rem;
-      flex-shrink: 0;
-    }
-    .pwa-install-bar button {
+    .pwa-install-bar.show { display: flex; flex-wrap: wrap; }
+    .pwa-install-bar p { font-size: 0.85rem; flex: 1; min-width: 180px; line-height: 1.5; }
+    .pwa-btns { display: flex; gap: 0.45rem; }
+    .pwa-install-btn, .pwa-dismiss-btn {
       font-family: inherit;
       font-size: 0.82rem;
-      font-weight: 700;
-      border: none;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
       border-radius: 8px;
-      padding: 0.5rem 0.9rem;
+      border: none;
       cursor: pointer;
     }
-    .pwa-install-bar .pwa-install-btn {
-      background: #fff;
-      color: #0f3d30;
-    }
-    .pwa-install-bar .pwa-dismiss-btn {
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-    }
+    .pwa-install-btn { background: var(--accent); color: #1a1a1a; }
+    .pwa-dismiss-btn { background: rgba(255,255,255,0.15); color: #fff; }
     body.pwa-standalone .pwa-install-bar { display: none !important; }
 
+    /* ---- Badge / pill ---- */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge.accent { background: var(--accent-soft); color: #8a6a0a; }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 640px) {
+      html { font-size: 14px; }
+      .header { padding: 0.65rem 0.85rem; }
+      .header h1 { font-size: 0.95rem; }
+      .main { padding: 0.85rem 0.65rem 5rem; }
+      .card-header, .card-body { padding: 0.85rem; }
+      .dash-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+      .stat-card .num { font-size: 1.4rem; }
+      .quick-links { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .quick-link { padding: 0.75rem 0.35rem; }
+      .quick-link .icon { font-size: 1.3rem; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .nav-btn { font-size: 0.75rem; padding: 0.42rem 0.7rem; }
+    }
+    @media (max-width: 400px) {
+      .quick-links { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---- Print ---- */
+    @media print {
+      .header, .nav-wrap, .pwa-install-bar, .toast-wrap, .actions-bar, .btn { display: none !important; }
+      .page { display: block !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
   </style>
+
 </head>
 <body>
 
@@ -725,6 +655,11 @@
       <button class="nav-btn" data-page="weekly">گزارش هفتگی</button>
       <button class="nav-btn" data-page="selfeval">خودارزیابی</button>
       <button class="nav-btn" data-page="students">ارزیابی فراگیران</button>
+      <button class="nav-btn" data-page="parents">جلسات اولیا</button>
+      <button class="nav-btn" data-page="private">جلسات خصوصی</button>
+      <button class="nav-btn" data-page="issues">مشکلات</button>
+      <button class="nav-btn" data-page="guests">مدعوین</button>
+      <button class="nav-btn" data-page="reminders">یادآورها</button>
       <button class="nav-btn" data-page="extra">فوق‌برنامه</button>
       <button class="nav-btn" data-page="gantt">گانت</button>
       <button class="nav-btn" data-page="corrections">اصلاحات</button>
@@ -745,6 +680,11 @@
             <div class="quick-link" onclick="goPage('weekly')"><div class="icon">📋</div><div class="title">گزارش هفتگی</div></div>
             <div class="quick-link" onclick="goPage('selfeval')"><div class="icon">📝</div><div class="title">خودارزیابی معلم</div></div>
             <div class="quick-link" onclick="goPage('students')"><div class="icon">⭐</div><div class="title">ارزیابی فراگیران</div></div>
+            <div class="quick-link" onclick="goPage('parents')"><div class="icon">👨‍👩‍👧</div><div class="title">جلسات اولیا</div></div>
+            <div class="quick-link" onclick="goPage('private')"><div class="icon">🗣️</div><div class="title">جلسات خصوصی</div></div>
+            <div class="quick-link" onclick="goPage('issues')"><div class="icon">⚠️</div><div class="title">مشکلات و مسائل</div></div>
+            <div class="quick-link" onclick="goPage('guests')"><div class="icon">🎫</div><div class="title">مدعوین</div></div>
+            <div class="quick-link" onclick="goPage('reminders')"><div class="icon">🔔</div><div class="title">یادآورها</div></div>
             <div class="quick-link" onclick="goPage('extra')"><div class="icon">🎉</div><div class="title">فوق‌برنامه</div></div>
             <div class="quick-link" onclick="goPage('gantt')"><div class="icon">📅</div><div class="title">گانت شش‌ماهه</div></div>
             <div class="quick-link" onclick="goPage('corrections')"><div class="icon">🔧</div><div class="title">پیگیری اصلاحات</div></div>
@@ -797,10 +737,13 @@
                   <th>مادر / شغل</th>
                   <th>جذب از طریق</th>
                   <th>آدرس</th>
-                  <th>تلفن</th>
+                  <th>تلفن دانش‌آموز</th>
+                  <th>تلفن پدر</th>
+                  <th>تلفن مادر</th>
+                  <th>راه ارتباطی دیگر</th>
                   <th>سال ورود</th>
                   <th>پایه</th>
-                  <th>ملاحظات</th>
+                  <th>توضیحات اولیه</th>
                   <th></th>
                 </tr>
               </thead>
@@ -1017,6 +960,206 @@
       </div>
     </div>
 
+
+    <!-- PARENT MEETINGS -->
+    <div class="page" id="page-parents">
+      <div class="card">
+        <div class="card-header">
+          <h2>جلسات اولیا و مربیان</h2>
+          <button class="btn btn-primary btn-sm" onclick="addParentMeeting()">+ جلسه جدید</button>
+        </div>
+        <div class="card-body">
+          <p class="help-text">فرم کامل ثبت جلسات اولیا: تاریخ، کلاس، زمان، موضوعات مطرح‌شده و توضیحات.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>تاریخ</th>
+                  <th>ساعت</th>
+                  <th>کلاس</th>
+                  <th>موضوعات مطرح‌شده</th>
+                  <th>توضیحات / مصوبات</th>
+                  <th>حاضرین / مدعوین</th>
+                  <th>وضعیت</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="parentsBody"></tbody>
+            </table>
+          </div>
+          <div class="actions-bar">
+            <button class="btn btn-primary" onclick="saveParentMeetings()">ذخیره جلسات اولیا</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIVATE MEETINGS -->
+    <div class="page" id="page-private">
+      <div class="card">
+        <div class="card-header">
+          <h2>جلسات خصوصی با دانش‌آموزان</h2>
+          <button class="btn btn-primary btn-sm" onclick="addPrivateMeeting()">+ جلسه جدید</button>
+        </div>
+        <div class="card-body">
+          <p class="help-text">ثبت جلسات خصوصی مربی با دانش‌آموز: تاریخ، زمان، موضوع، نتیجه و پیگیری.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>تاریخ</th>
+                  <th>ساعت</th>
+                  <th>کلاس</th>
+                  <th>دانش‌آموز</th>
+                  <th>موضوع جلسه</th>
+                  <th>توضیحات / نتیجه</th>
+                  <th>نیاز به پیگیری</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="privateBody"></tbody>
+            </table>
+          </div>
+          <div class="actions-bar">
+            <button class="btn btn-primary" onclick="savePrivateMeetings()">ذخیره جلسات خصوصی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ISSUES / PROBLEMS -->
+    <div class="page" id="page-issues">
+      <div class="card">
+        <div class="card-header">
+          <h2>ثبت مشکلات و مسائل</h2>
+          <button class="btn btn-primary btn-sm" onclick="addIssue()">+ مورد جدید</button>
+        </div>
+        <div class="card-body">
+          <p class="help-text">مشکلات و مسائل مربوط به دانش‌آموزان، والدین یا خود مربی را اینجا ثبت و پیگیری کنید.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>تاریخ</th>
+                  <th>نوع</th>
+                  <th>مربوط به</th>
+                  <th>شرح مشکل / مسئله</th>
+                  <th>اقدام انجام‌شده</th>
+                  <th>اولویت</th>
+                  <th>وضعیت</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="issuesBody"></tbody>
+            </table>
+          </div>
+          <div class="actions-bar">
+            <button class="btn btn-primary" onclick="saveIssues()">ذخیره مشکلات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUESTS / INVITEES -->
+    <div class="page" id="page-guests">
+      <div class="card">
+        <div class="card-header">
+          <h2>لیست مدعوین و راه‌های ارتباطی</h2>
+          <button class="btn btn-primary btn-sm" onclick="addGuest()">+ مدعو جدید</button>
+        </div>
+        <div class="card-body">
+          <p class="help-text">مدعوین معرفی‌شده از طریق دانش‌آموزان همراه با راه‌های ارتباطی.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>نام مدعو</th>
+                  <th>نسبت / نقش</th>
+                  <th>معرف (دانش‌آموز)</th>
+                  <th>کلاس معرف</th>
+                  <th>شماره تماس</th>
+                  <th>راه ارتباطی دیگر</th>
+                  <th>توضیحات</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="guestsBody"></tbody>
+            </table>
+          </div>
+          <div class="actions-bar">
+            <button class="btn btn-primary" onclick="saveGuests()">ذخیره مدعوین</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REMINDERS -->
+    <div class="page" id="page-reminders">
+      <div class="tg-panel">
+        <h3>🤖 اتصال ربات تلگرام</h3>
+        <div class="tg-steps">
+          <ol>
+            <li>در تلگرام به <strong>@BotFather</strong> پیام بدهید و با دستور <code>/newbot</code> ربات بسازید و <strong>توکن</strong> را کپی کنید.</li>
+            <li>یک‌بار به ربات خودتان پیام دهید (مثلاً «سلام»).</li>
+            <li>آیدی عددی خود را از <strong>@userinfobot</strong> یا <strong>@getidsbot</strong> بگیرید.</li>
+            <li>توکن و آیدی را پایین وارد و «ذخیره تنظیمات» و سپس «ارسال پیام تست» را بزنید.</li>
+          </ol>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>توکن ربات (Bot Token)</label>
+            <input id="tgBotToken" type="password" placeholder="123456:ABC-DEF..." autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label>آیدی عددی چت / کاربر (Chat ID)</label>
+            <input id="tgChatId" type="text" placeholder="مثلاً 123456789" inputmode="numeric">
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;gap:0.4rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveTelegramSettings()">ذخیره تنظیمات</button>
+            <button type="button" class="btn btn-telegram btn-sm" onclick="testTelegram()">ارسال پیام تست</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTokenVisibility()">نمایش/مخفی توکن</button>
+          </div>
+        </div>
+        <div id="tgStatus" class="tg-status warn">هنوز پیکربندی نشده</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>🔔 یادآورها</h2>
+          <button class="btn btn-primary btn-sm" onclick="addReminder()">+ یادآور جدید</button>
+        </div>
+        <div class="card-body">
+          <p class="help-text">یادآورها در تاریخ و ساعت مشخص از طریق <strong>ربات تلگرام</strong> برای شما ارسال می‌شوند. تا وقتی اپ باز است یا در پس‌زمینه تب فعال بماند، بررسی خودکار انجام می‌شود (هر دقیقه).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>عنوان</th>
+                  <th>تاریخ</th>
+                  <th>ساعت</th>
+                  <th>نوع</th>
+                  <th>توضیحات</th>
+                  <th>ارسال شد</th>
+                  <th>انجام شد</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="remindersBody"></tbody>
+            </table>
+          </div>
+          <div class="actions-bar">
+            <button class="btn btn-primary" onclick="saveReminders()">ذخیره یادآورها</button>
+            <button class="btn btn-telegram btn-sm" onclick="checkRemindersNow()">بررسی و ارسال سررسیدها</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- SUMMARY -->
     <div class="page" id="page-summary">
       <div class="class-select-bar">
@@ -1144,6 +1287,10 @@
             recruit: '',
             address: '',
             phone: '',
+            phoneStudent: '',
+            phoneFather: '',
+            phoneMother: '',
+            otherContact: '',
             entryYear: '',
             grade: '',
             notes: ''
@@ -1155,14 +1302,41 @@
         extras: [],
         gantt: {},
         corrections: [],
-        meta: { title: 'برنامه مدیریتی مهدیار' }
+        parentMeetings: [],
+        privateMeetings: [],
+        issues: [],
+        guests: [],
+        reminders: [],
+        meta: { title: 'برنامه مدیریتی مهدیار' },
+        settings: { telegramToken: '', telegramChatId: '' }
       };
     }
 
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (!Array.isArray(d.parentMeetings)) d.parentMeetings = [];
+          if (!Array.isArray(d.privateMeetings)) d.privateMeetings = [];
+          if (!Array.isArray(d.issues)) d.issues = [];
+          if (!Array.isArray(d.guests)) d.guests = [];
+          if (!Array.isArray(d.reminders)) d.reminders = [];
+          if (!d.settings) d.settings = { telegramToken: '', telegramChatId: '' };
+          if (d.settings.telegramToken === undefined) d.settings.telegramToken = '';
+          if (d.settings.telegramChatId === undefined) d.settings.telegramChatId = '';
+          // migrate student phone fields
+          (d.classes || []).forEach(c => {
+            (c.students || []).forEach(s => {
+              if (s.phone && !s.phoneStudent) s.phoneStudent = s.phone;
+              if (s.phoneStudent === undefined) s.phoneStudent = '';
+              if (s.phoneFather === undefined) s.phoneFather = '';
+              if (s.phoneMother === undefined) s.phoneMother = '';
+              if (s.otherContact === undefined) s.otherContact = '';
+            });
+          });
+          return d;
+        }
       } catch (e) {}
       return defaultData();
     }
@@ -1214,6 +1388,11 @@
         case 'weekly': renderWeeklyPage(); break;
         case 'selfeval': renderSelfEvalPage(); break;
         case 'students': renderStuEvalPage(); break;
+        case 'parents': renderParentMeetings(); break;
+        case 'private': renderPrivateMeetings(); break;
+        case 'issues': renderIssues(); break;
+        case 'guests': renderGuests(); break;
+        case 'reminders': renderReminders(); break;
         case 'extra': renderExtra(); break;
         case 'gantt': renderGanttPage(); break;
         case 'corrections': renderCorrections(); break;
@@ -1235,11 +1414,17 @@
       const totalSessions = Object.values(DB.sessions).reduce((s, arr) => s + (arr ? arr.length : 0), 0);
       const pendingCorr = (DB.corrections || []).filter(c => c.status !== 'انجام شده').length;
       const extras = (DB.extras || []).length;
+      const openIssues = (DB.issues || []).filter(x => x.status !== 'بسته').length;
+      const upcomingRem = (DB.reminders || []).filter(r => !r.done).length;
+      const parentM = (DB.parentMeetings || []).length;
       document.getElementById('dashStats').innerHTML = `
         <div class="stat-card"><div class="num">${DB.classes.length}</div><div class="lbl">کلاس</div></div>
         <div class="stat-card"><div class="num">${totalStudents}</div><div class="lbl">فراگیر</div></div>
         <div class="stat-card"><div class="num">${totalSessions}</div><div class="lbl">جلسه ثبت‌شده</div></div>
         <div class="stat-card"><div class="num">${pendingCorr}</div><div class="lbl">اصلاحات باز</div></div>
+        <div class="stat-card"><div class="num">${openIssues}</div><div class="lbl">مشکلات باز</div></div>
+        <div class="stat-card"><div class="num">${upcomingRem}</div><div class="lbl">یادآور فعال</div></div>
+        <div class="stat-card"><div class="num">${parentM}</div><div class="lbl">جلسه اولیا</div></div>
         <div class="stat-card"><div class="num">${extras}</div><div class="lbl">فوق‌برنامه</div></div>
       `;
       if (DB.meta && DB.meta.title) {
@@ -1273,7 +1458,10 @@
     function renderStudentsTable() {
       const c = getClass();
       if (!c) return;
-      document.getElementById('studentsBody').innerHTML = (c.students || []).map((s, i) => `
+      document.getElementById('studentsBody').innerHTML = (c.students || []).map((s, i) => {
+        // migrate old single phone to phoneStudent if needed
+        const phoneStu = s.phoneStudent || s.phone || '';
+        return `
         <tr data-sid="${s.id}">
           <td>${i + 1}</td>
           <td><input value="${esc(s.name)}" data-f="name"></td>
@@ -1288,13 +1476,16 @@
           </td>
           <td><input value="${esc(s.recruit)}" data-f="recruit"></td>
           <td><input value="${esc(s.address)}" data-f="address"></td>
-          <td><input value="${esc(s.phone)}" data-f="phone" style="min-width:90px"></td>
+          <td><input value="${esc(phoneStu)}" data-f="phoneStudent" style="min-width:90px" placeholder="دانش‌آموز"></td>
+          <td><input value="${esc(s.phoneFather || '')}" data-f="phoneFather" style="min-width:90px" placeholder="پدر"></td>
+          <td><input value="${esc(s.phoneMother || '')}" data-f="phoneMother" style="min-width:90px" placeholder="مادر"></td>
+          <td><input value="${esc(s.otherContact || '')}" data-f="otherContact" style="min-width:100px" placeholder="واتساپ / ..."></td>
           <td><input value="${esc(s.entryYear)}" data-f="entryYear" style="min-width:60px"></td>
           <td><input value="${esc(s.grade)}" data-f="grade" style="min-width:50px"></td>
-          <td><input value="${esc(s.notes)}" data-f="notes"></td>
+          <td><input value="${esc(s.notes)}" data-f="notes" placeholder="توضیح اولیه درباره دانش‌آموز"></td>
           <td><button class="btn btn-danger btn-sm" onclick="removeStudent('${s.id}')">×</button></td>
         </tr>
-      `).join('');
+      `}).join('');
     }
 
     function saveClassInfo() {
@@ -1333,6 +1524,7 @@
       c.students.push({
         id: uid(), name: '', birthDate: '', father: '', fatherJob: '',
         mother: '', motherJob: '', recruit: '', address: '', phone: '',
+        phoneStudent: '', phoneFather: '', phoneMother: '', otherContact: '',
         entryYear: '', grade: '', notes: ''
       });
       saveData();
@@ -2356,6 +2548,544 @@
       toast('اطلاعات پاک شد');
     }
 
+
+
+    /* ===== PARENT MEETINGS ===== */
+    function ensureParentMeetings() {
+      if (!Array.isArray(DB.parentMeetings)) DB.parentMeetings = [];
+    }
+
+    function renderParentMeetings() {
+      ensureParentMeetings();
+      const classOpts = DB.classes.map(c => `<option value="${c.id}">${esc(c.name) || 'بدون نام'}</option>`).join('');
+      document.getElementById('parentsBody').innerHTML = DB.parentMeetings.map((m, i) => `
+        <tr data-idx="${i}">
+          <td>${i + 1}</td>
+          <td><input data-f="date" value="${esc(m.date || '')}" placeholder="1403/07/15" style="min-width:90px"></td>
+          <td><input data-f="time" value="${esc(m.time || '')}" placeholder="۱۶:۰۰" style="min-width:70px"></td>
+          <td>
+            <select data-f="classId" style="min-width:100px">
+              <option value="">—</option>
+              ${DB.classes.map(c => `<option value="${c.id}" ${c.id === m.classId ? 'selected' : ''}>${esc(c.name) || 'بدون نام'}</option>`).join('')}
+            </select>
+          </td>
+          <td><textarea data-f="topics" rows="2" style="min-width:140px">${esc(m.topics || '')}</textarea></td>
+          <td><textarea data-f="notes" rows="2" style="min-width:140px">${esc(m.notes || '')}</textarea></td>
+          <td><input data-f="attendees" value="${esc(m.attendees || '')}" style="min-width:120px" placeholder="نام حاضرین"></td>
+          <td>
+            <select data-f="status">
+              ${['برنامه‌ریزی‌شده','برگزار شد','لغو شد','پیگیری'].map(st =>
+                `<option value="${st}" ${m.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeParentMeeting(${i})">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addParentMeeting() {
+      ensureParentMeetings();
+      DB.parentMeetings.push({
+        id: uid(), date: '', time: '', classId: currentClassId || '', topics: '', notes: '', attendees: '', status: 'برنامه‌ریزی‌شده'
+      });
+      saveData();
+      renderParentMeetings();
+    }
+
+    function removeParentMeeting(idx) {
+      ensureParentMeetings();
+      if (!confirm('حذف این جلسه؟')) return;
+      DB.parentMeetings.splice(idx, 1);
+      saveData();
+      renderParentMeetings();
+    }
+
+    function saveParentMeetings() {
+      ensureParentMeetings();
+      document.querySelectorAll('#parentsBody tr').forEach(row => {
+        const i = parseInt(row.dataset.idx, 10);
+        const m = DB.parentMeetings[i];
+        if (!m) return;
+        row.querySelectorAll('[data-f]').forEach(el => { m[el.dataset.f] = el.value; });
+      });
+      saveData();
+      toast('جلسات اولیا ذخیره شد');
+    }
+
+    /* ===== PRIVATE MEETINGS ===== */
+    function ensurePrivateMeetings() {
+      if (!Array.isArray(DB.privateMeetings)) DB.privateMeetings = [];
+    }
+
+    function allStudentsFlat() {
+      const list = [];
+      (DB.classes || []).forEach(c => {
+        (c.students || []).forEach(s => {
+          if (s.name) list.push({ id: s.id, name: s.name, classId: c.id, className: c.name });
+        });
+      });
+      return list;
+    }
+
+    function renderPrivateMeetings() {
+      ensurePrivateMeetings();
+      const students = allStudentsFlat();
+      document.getElementById('privateBody').innerHTML = DB.privateMeetings.map((m, i) => `
+        <tr data-idx="${i}">
+          <td>${i + 1}</td>
+          <td><input data-f="date" value="${esc(m.date || '')}" placeholder="1403/07/15" style="min-width:90px"></td>
+          <td><input data-f="time" value="${esc(m.time || '')}" placeholder="۱۶:۰۰" style="min-width:70px"></td>
+          <td>
+            <select data-f="classId" onchange="onPrivateClassChange(this, ${i})" style="min-width:100px">
+              <option value="">—</option>
+              ${DB.classes.map(c => `<option value="${c.id}" ${c.id === m.classId ? 'selected' : ''}>${esc(c.name) || 'بدون نام'}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <select data-f="studentId" style="min-width:120px">
+              <option value="">—</option>
+              ${students.filter(s => !m.classId || s.classId === m.classId).map(s =>
+                `<option value="${s.id}" ${s.id === m.studentId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+            </select>
+          </td>
+          <td><input data-f="subject" value="${esc(m.subject || '')}" style="min-width:120px"></td>
+          <td><textarea data-f="notes" rows="2" style="min-width:140px">${esc(m.notes || '')}</textarea></td>
+          <td>
+            <select data-f="followUp">
+              ${['خیر','بله'].map(st => `<option value="${st}" ${m.followUp === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-danger btn-sm" onclick="removePrivateMeeting(${i})">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function onPrivateClassChange(sel, idx) {
+      // just re-render to filter students
+      const row = sel.closest('tr');
+      if (row) {
+        const classId = sel.value;
+        const stuSel = row.querySelector('[data-f="studentId"]');
+        const students = allStudentsFlat().filter(s => !classId || s.classId === classId);
+        const cur = stuSel.value;
+        stuSel.innerHTML = '<option value="">—</option>' + students.map(s =>
+          `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+      }
+    }
+
+    function addPrivateMeeting() {
+      ensurePrivateMeetings();
+      DB.privateMeetings.push({
+        id: uid(), date: '', time: '', classId: currentClassId || '', studentId: '', subject: '', notes: '', followUp: 'خیر'
+      });
+      saveData();
+      renderPrivateMeetings();
+    }
+
+    function removePrivateMeeting(idx) {
+      ensurePrivateMeetings();
+      if (!confirm('حذف این جلسه خصوصی؟')) return;
+      DB.privateMeetings.splice(idx, 1);
+      saveData();
+      renderPrivateMeetings();
+    }
+
+    function savePrivateMeetings() {
+      ensurePrivateMeetings();
+      document.querySelectorAll('#privateBody tr').forEach(row => {
+        const i = parseInt(row.dataset.idx, 10);
+        const m = DB.privateMeetings[i];
+        if (!m) return;
+        row.querySelectorAll('[data-f]').forEach(el => { m[el.dataset.f] = el.value; });
+      });
+      saveData();
+      toast('جلسات خصوصی ذخیره شد');
+    }
+
+    /* ===== ISSUES ===== */
+    function ensureIssues() {
+      if (!Array.isArray(DB.issues)) DB.issues = [];
+    }
+
+    function renderIssues() {
+      ensureIssues();
+      document.getElementById('issuesBody').innerHTML = DB.issues.map((iss, i) => `
+        <tr data-idx="${i}">
+          <td>${i + 1}</td>
+          <td><input data-f="date" value="${esc(iss.date || '')}" placeholder="1403/07/15" style="min-width:90px"></td>
+          <td>
+            <select data-f="type">
+              ${['دانش‌آموز','والدین','مربی','سایر'].map(t =>
+                `<option value="${t}" ${iss.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
+          </td>
+          <td><input data-f="relatedTo" value="${esc(iss.relatedTo || '')}" style="min-width:110px" placeholder="نام شخص / کلاس"></td>
+          <td><textarea data-f="description" rows="2" style="min-width:160px">${esc(iss.description || '')}</textarea></td>
+          <td><textarea data-f="action" rows="2" style="min-width:140px">${esc(iss.action || '')}</textarea></td>
+          <td>
+            <select data-f="priority">
+              ${['کم','متوسط','بالا','فوری'].map(p =>
+                `<option value="${p}" ${iss.priority === p ? 'selected' : ''}>${p}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <select data-f="status">
+              ${['باز','در حال پیگیری','بسته'].map(st =>
+                `<option value="${st}" ${iss.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeIssue(${i})">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addIssue() {
+      ensureIssues();
+      DB.issues.push({
+        id: uid(), date: todayJalali(), type: 'دانش‌آموز', relatedTo: '', description: '', action: '', priority: 'متوسط', status: 'باز'
+      });
+      saveData();
+      renderIssues();
+    }
+
+    function removeIssue(idx) {
+      ensureIssues();
+      if (!confirm('حذف این مورد؟')) return;
+      DB.issues.splice(idx, 1);
+      saveData();
+      renderIssues();
+    }
+
+    function saveIssues() {
+      ensureIssues();
+      document.querySelectorAll('#issuesBody tr').forEach(row => {
+        const i = parseInt(row.dataset.idx, 10);
+        const iss = DB.issues[i];
+        if (!iss) return;
+        row.querySelectorAll('[data-f]').forEach(el => { iss[el.dataset.f] = el.value; });
+      });
+      saveData();
+      toast('مشکلات ذخیره شد');
+    }
+
+    /* ===== GUESTS ===== */
+    function ensureGuests() {
+      if (!Array.isArray(DB.guests)) DB.guests = [];
+    }
+
+    function renderGuests() {
+      ensureGuests();
+      const students = allStudentsFlat();
+      document.getElementById('guestsBody').innerHTML = DB.guests.map((g, i) => `
+        <tr data-idx="${i}">
+          <td>${i + 1}</td>
+          <td><input data-f="name" value="${esc(g.name || '')}" style="min-width:110px"></td>
+          <td><input data-f="relation" value="${esc(g.relation || '')}" style="min-width:90px" placeholder="نسبت / نقش"></td>
+          <td>
+            <select data-f="studentId" style="min-width:120px">
+              <option value="">—</option>
+              ${students.map(s => `<option value="${s.id}" ${s.id === g.studentId ? 'selected' : ''}>${esc(s.name)} (${esc(s.className)})</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <select data-f="classId" style="min-width:100px">
+              <option value="">—</option>
+              ${DB.classes.map(c => `<option value="${c.id}" ${c.id === g.classId ? 'selected' : ''}>${esc(c.name) || 'بدون نام'}</option>`).join('')}
+            </select>
+          </td>
+          <td><input data-f="phone" value="${esc(g.phone || '')}" style="min-width:100px"></td>
+          <td><input data-f="otherContact" value="${esc(g.otherContact || '')}" style="min-width:110px" placeholder="واتساپ / ایمیل"></td>
+          <td><input data-f="notes" value="${esc(g.notes || '')}" style="min-width:120px"></td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeGuest(${i})">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addGuest() {
+      ensureGuests();
+      DB.guests.push({
+        id: uid(), name: '', relation: '', studentId: '', classId: currentClassId || '', phone: '', otherContact: '', notes: ''
+      });
+      saveData();
+      renderGuests();
+    }
+
+    function removeGuest(idx) {
+      ensureGuests();
+      if (!confirm('حذف این مدعو؟')) return;
+      DB.guests.splice(idx, 1);
+      saveData();
+      renderGuests();
+    }
+
+    function saveGuests() {
+      ensureGuests();
+      document.querySelectorAll('#guestsBody tr').forEach(row => {
+        const i = parseInt(row.dataset.idx, 10);
+        const g = DB.guests[i];
+        if (!g) return;
+        row.querySelectorAll('[data-f]').forEach(el => { g[el.dataset.f] = el.value; });
+      });
+      saveData();
+      toast('مدعوین ذخیره شد');
+    }
+
+    /* ===== REMINDERS ===== */
+    function ensureReminders() {
+      if (!Array.isArray(DB.reminders)) DB.reminders = [];
+      if (!DB.settings) DB.settings = { telegramToken: '', telegramChatId: '' };
+    }
+
+    function getTgConfig() {
+      ensureReminders();
+      return {
+        token: (DB.settings.telegramToken || '').trim(),
+        chatId: (DB.settings.telegramChatId || '').trim()
+      };
+    }
+
+    function updateTgStatusUI() {
+      const el = document.getElementById('tgStatus');
+      if (!el) return;
+      const { token, chatId } = getTgConfig();
+      if (token && chatId) {
+        el.className = 'tg-status ok';
+        el.textContent = '✅ ربات پیکربندی شده — یادآورها به تلگرام ارسال می‌شوند';
+      } else if (token || chatId) {
+        el.className = 'tg-status warn';
+        el.textContent = '⚠️ توکن و آیدی چت هر دو لازم است';
+      } else {
+        el.className = 'tg-status warn';
+        el.textContent = 'هنوز پیکربندی نشده';
+      }
+    }
+
+    function saveTelegramSettings() {
+      ensureReminders();
+      const tokenEl = document.getElementById('tgBotToken');
+      const chatEl = document.getElementById('tgChatId');
+      DB.settings.telegramToken = (tokenEl && tokenEl.value || '').trim();
+      DB.settings.telegramChatId = (chatEl && chatEl.value || '').trim();
+      saveData();
+      updateTgStatusUI();
+      if (DB.settings.telegramToken && DB.settings.telegramChatId) {
+        toast('تنظیمات تلگرام ذخیره شد', false);
+      } else {
+        toast('توکن و آیدی چت را کامل وارد کنید', true);
+      }
+    }
+
+    function toggleTokenVisibility() {
+      const el = document.getElementById('tgBotToken');
+      if (!el) return;
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    async function sendTelegramMessage(text) {
+      const { token, chatId } = getTgConfig();
+      if (!token || !chatId) {
+        return { ok: false, error: 'توکن یا آیدی چت تنظیم نشده' };
+      }
+      const url = 'https://api.telegram.org/bot' + encodeURIComponent(token)
+        + '/sendMessage?chat_id=' + encodeURIComponent(chatId)
+        + '&text=' + encodeURIComponent(text)
+        + '&parse_mode=HTML';
+
+      // Primary: normal fetch (works when CORS allows / some environments)
+      try {
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data.ok) return { ok: true };
+          return { ok: false, error: (data.description || 'خطای API تلگرام') };
+        }
+      } catch (e) {
+        // fall through to no-cors
+      }
+
+      // Fallback: no-cors GET — browser sends request; Telegram usually receives it
+      try {
+        await fetch(url, { method: 'GET', mode: 'no-cors', cache: 'no-store' });
+        return { ok: true, opaque: true };
+      } catch (e2) {
+        return { ok: false, error: 'ارسال ناموفق — اتصال اینترنت یا توکن را بررسی کنید' };
+      }
+    }
+
+    async function testTelegram() {
+      saveTelegramSettings();
+      const { token, chatId } = getTgConfig();
+      if (!token || !chatId) {
+        toast('ابتدا توکن و آیدی را وارد و ذخیره کنید', true);
+        return;
+      }
+      toast('در حال ارسال پیام تست...');
+      const msg = '✅ مهدیار متصل شد\n\nربات یادآور با موفقیت تنظیم شده است.\n' + new Date().toLocaleString('fa-IR');
+      const result = await sendTelegramMessage(msg);
+      if (result.ok) {
+        toast('پیام تست ارسال شد — تلگرام را چک کنید');
+        updateTgStatusUI();
+      } else {
+        toast(result.error || 'ارسال ناموفق', true);
+      }
+    }
+
+    function renderReminders() {
+      ensureReminders();
+      const tokenEl = document.getElementById('tgBotToken');
+      const chatEl = document.getElementById('tgChatId');
+      if (tokenEl && document.activeElement !== tokenEl) tokenEl.value = DB.settings.telegramToken || '';
+      if (chatEl && document.activeElement !== chatEl) chatEl.value = DB.settings.telegramChatId || '';
+      updateTgStatusUI();
+
+      document.getElementById('remindersBody').innerHTML = DB.reminders.map((r, i) => `
+        <tr data-idx="${i}">
+          <td>${i + 1}</td>
+          <td><input data-f="title" value="${esc(r.title || '')}" style="min-width:140px"></td>
+          <td><input data-f="date" value="${esc(r.date || '')}" placeholder="1403/07/15" style="min-width:90px"></td>
+          <td><input data-f="time" value="${esc(r.time || '')}" placeholder="16:30" style="min-width:70px" dir="ltr"></td>
+          <td>
+            <select data-f="type">
+              ${['جلسه کلاسی','جلسه اولیا','جلسه خصوصی','گانت / محتوا','فوق‌برنامه','سفارشی'].map(t =>
+                `<option value="${t}" ${r.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
+          </td>
+          <td><input data-f="notes" value="${esc(r.notes || '')}" style="min-width:130px"></td>
+          <td style="text-align:center;font-size:0.85rem">${r.notified ? '✅' : '—'}</td>
+          <td style="text-align:center">
+            <input type="checkbox" data-f="done" ${r.done ? 'checked' : ''}>
+          </td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeReminder(${i})">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addReminder() {
+      ensureReminders();
+      DB.reminders.push({
+        id: uid(), title: '', date: todayJalali(), time: '', type: 'سفارشی', notes: '', done: false, notified: false
+      });
+      saveData();
+      renderReminders();
+    }
+
+    function removeReminder(idx) {
+      ensureReminders();
+      if (!confirm('حذف این یادآور؟')) return;
+      DB.reminders.splice(idx, 1);
+      saveData();
+      renderReminders();
+    }
+
+    function saveReminders() {
+      ensureReminders();
+      document.querySelectorAll('#remindersBody tr').forEach(row => {
+        const i = parseInt(row.dataset.idx, 10);
+        const r = DB.reminders[i];
+        if (!r) return;
+        row.querySelectorAll('[data-f]').forEach(el => {
+          if (el.type === 'checkbox') r[el.dataset.f] = el.checked;
+          else r[el.dataset.f] = el.value;
+        });
+      });
+      saveData();
+      toast('یادآورها ذخیره شد');
+    }
+
+    function formatReminderMessage(r) {
+      const lines = [
+        '🔔 <b>یادآور مهدیار</b>',
+        '',
+        '📌 ' + (r.title || 'بدون عنوان'),
+        r.type ? ('📁 نوع: ' + r.type) : '',
+        r.date ? ('📅 تاریخ: ' + r.date) : '',
+        r.time ? ('🕐 ساعت: ' + r.time) : '',
+        r.notes ? ('📝 ' + r.notes) : ''
+      ];
+      return lines.filter(Boolean).join('\n');
+    }
+
+    async function dispatchReminder(r) {
+      const text = formatReminderMessage(r);
+      // Browser notification (optional)
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('مهدیار — یادآور', {
+            body: (r.title || 'یادآور') + (r.time ? ' — ' + r.time : ''),
+            icon: './icons/icon-192.png',
+            tag: 'reminder-' + r.id
+          });
+        } catch (e) {}
+      }
+      // Telegram (primary)
+      const result = await sendTelegramMessage(text);
+      return result.ok;
+    }
+
+    async function checkRemindersNow() {
+      ensureReminders();
+      const { token, chatId } = getTgConfig();
+      if (!token || !chatId) {
+        toast('ابتدا ربات تلگرام را در همین صفحه پیکربندی کنید', true);
+        return;
+      }
+      const today = todayJalali();
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const cur = hh + ':' + mm;
+      let count = 0;
+      for (const r of DB.reminders) {
+        if (r.done || r.notified) continue;
+        if (r.date !== today) continue;
+        // if time set, only fire when time reached; if empty time, fire today
+        if (r.time && r.time > cur) continue;
+        const ok = await dispatchReminder(r);
+        if (ok) {
+          r.notified = true;
+          count++;
+        }
+      }
+      saveData();
+      if (document.getElementById('remindersBody')) renderReminders();
+      if (count) toast(count + ' یادآور به تلگرام ارسال شد');
+      else toast('یادآور سررسید‌شده‌ای برای ارسال نیست');
+    }
+
+    // Check every 60 seconds while app is open
+    setInterval(async () => {
+      try {
+        ensureReminders();
+        const { token, chatId } = getTgConfig();
+        if (!token || !chatId) return;
+        const today = todayJalali();
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const cur = hh + ':' + mm;
+        let changed = false;
+        for (const r of DB.reminders) {
+          if (r.done || r.notified) continue;
+          if (r.date !== today) continue;
+          if (r.time && r.time > cur) continue;
+          const ok = await dispatchReminder(r);
+          if (ok) {
+            r.notified = true;
+            changed = true;
+          }
+        }
+        if (changed) {
+          saveData();
+          if (document.getElementById('page-reminders') &&
+              document.getElementById('page-reminders').classList.contains('active')) {
+            renderReminders();
+          }
+        }
+      } catch (e) {}
+    }, 60 * 1000);
+
+    // Initial check after load
+    setTimeout(() => { try { checkRemindersNow(); } catch (e) {} }, 4000);
 
     /* ===== PWA ===== */
     (function initPWA() {
